@@ -1,6 +1,7 @@
 package com.flashforge.ui;
 
 import com.flashforge.data.DataManager;
+import com.flashforge.App;
 import com.flashforge.model.Deck;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -101,13 +102,11 @@ public class DeckManagerView {
         }
     }
 
-    // Placeholder until the card editor screen exists
+    // Opens the card editor for the selected deck
     private void openDeck() {
         Deck deck = deckList.getSelectionModel().getSelectedItem();
         if (deck == null) return;
-        Alert info = new Alert(Alert.AlertType.INFORMATION,
-                "Card list for \"" + deck.getName() + "\" coming soon!");
-        info.showAndWait();
+        App.showCardEditor(decks, deck);
     }
 
     // Asks until the name is valid. Returns null if the user cancels.

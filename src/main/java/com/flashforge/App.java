@@ -1,6 +1,7 @@
 package com.flashforge;
 
 import com.flashforge.data.DataManager;
+import com.flashforge.ui.CardEditorView;
 import com.flashforge.model.Deck;
 import com.flashforge.ui.DeckManagerView;
 import com.flashforge.ui.MainMenuView;
@@ -10,6 +11,7 @@ import com.flashforge.ui.StudyView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import java.util.ArrayList;
 
 // Entry point. Holds the Stage and switches between screens.
 public class App extends Application {
@@ -36,7 +38,10 @@ public class App extends Application {
         DeckManagerView manager = new DeckManagerView(() -> showMainMenu());
         stage.setScene(new Scene(manager.getView(), 500, 400));
     }
-
+    public static void showCardEditor(ArrayList<Deck> decks, Deck deck) {
+        CardEditorView editor = new CardEditorView(decks, deck, () -> showDeckManager());
+        stage.setScene(new Scene(editor.getView(), 500, 650));
+    }
     public static void showStudy(Deck deck) {
         StudyView study = new StudyView(deck, () -> showMainMenu());
         stage.setScene(new Scene(study.getView(), 500, 400));
