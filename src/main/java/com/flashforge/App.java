@@ -1,9 +1,9 @@
 package com.flashforge;
 
-import com.flashforge.data.DataManager;
 import com.flashforge.ui.CardEditorView;
 import com.flashforge.model.Deck;
 import com.flashforge.ui.DeckManagerView;
+import com.flashforge.ui.DeckPickerView;
 import com.flashforge.ui.HistoryView;
 import com.flashforge.ui.MainMenuView;
 import com.flashforge.ui.QuizView;
@@ -13,6 +13,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 // Entry point. Holds the Stage and switches between screens.
 public class App extends Application {
@@ -29,8 +30,8 @@ public class App extends Application {
     public static void showMainMenu() {
         MainMenuView menu = new MainMenuView(
                 () -> showDeckManager(),
-                () -> showStudy(DataManager.loadDecks().getFirst()),
-                () -> showQuiz(DataManager.loadDecks().getFirst()),
+                () -> showDeckPicker("Pick a deck to study", deck -> showStudy(deck)),
+                () -> showDeckPicker("Pick a deck to quiz on", deck -> showQuiz(deck)),
                 () -> showHistory());
         stage.setScene(new Scene(menu.getView(), 500, 400));
     }
@@ -46,6 +47,11 @@ public class App extends Application {
     public static void showHistory() {
         HistoryView history = new HistoryView(() -> showMainMenu());
         stage.setScene(new Scene(history.getView(), 500, 400));
+    }
+
+    public static void showDeckPicker(String heading, Consumer<Deck> onPick) {
+        DeckPickerView picker = new DeckPickerView(heading, onPick, () -> showMainMenu());
+        stage.setScene(new Scene(picker.getView(), 500, 400));
     }
 
     public static void showStudy(Deck deck) {
