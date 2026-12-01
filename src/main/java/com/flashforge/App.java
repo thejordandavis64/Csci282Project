@@ -1,0 +1,54 @@
+package com.flashforge;
+
+import com.flashforge.data.DataManager;
+import com.flashforge.model.Deck;
+import com.flashforge.ui.MainMenuView;
+import com.flashforge.ui.QuizView;
+import com.flashforge.ui.ResultsView;
+import com.flashforge.ui.StudyView;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+// Entry point. Holds the Stage and switches between screens.
+public class App extends Application {
+    private static Stage stage;
+
+    @Override
+    public void start(Stage primaryStage) {
+        stage = primaryStage;
+        stage.setTitle("FlashForge");
+        showMainMenu();
+        stage.show();
+    }
+
+    public static void showMainMenu() {
+        MainMenuView menu = new MainMenuView(
+                () -> System.out.println("Decks clicked"),
+                () -> System.out.println("History clicked"),
+                () -> showQuiz(DataManager.loadDecks().getFirst()),
+                () -> showStudy(DataManager.loadDecks().getFirst()));
+        stage.setScene(new Scene(menu.getView(), 500, 400));
+    }
+
+    public static void showStudy(Deck deck) {
+        StudyView study = new StudyView(deck, () -> showMainMenu());
+        stage.setScene(new Scene(study.getView(), 500, 400));
+    }
+
+    public static void showQuiz(Deck deck) {
+        QuizView quiz = new QuizView(deck, () -> showMainMenu());
+        stage.setScene(new Scene(quiz.getView(), 500, 450));
+    }
+
+    public static void showResults(Deck deck, int score, int total) {
+        ResultsView results = new ResultsView(deck, score, total,
+                () -> showMainMenu(),
+                () -> showQuiz(deck));
+        stage.setScene(new Scene(results.getView(), 500, 400));
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
