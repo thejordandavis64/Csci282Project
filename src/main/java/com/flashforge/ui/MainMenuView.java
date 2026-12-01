@@ -14,11 +14,11 @@ public class MainMenuView {
     private Runnable onQuiz;
     private Runnable onHistory;
 
-public MainMenuView(Runnable onDecks, Runnable onHistory, Runnable onQuiz, Runnable onStudy){
+public MainMenuView(Runnable onDecks, Runnable onStudy, Runnable onQuiz, Runnable onHistory){
     this.onDecks = onDecks;
-    this.onHistory = onHistory;
-    this.onQuiz = onQuiz;
     this.onStudy = onStudy;
+    this.onQuiz = onQuiz;
+    this.onHistory = onHistory;
 }
 
 public Parent getView(){
