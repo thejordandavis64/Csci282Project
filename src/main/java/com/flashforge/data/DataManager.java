@@ -30,7 +30,8 @@ public class DataManager {
     private static final Path DECKS_FILE = FOLDER.resolve("decks.txt");
     private static final Path HISTORY_FILE = FOLDER.resolve("history.txt");
 
-    // Loads all decks. If there is no save file yet, returns a sample deck.
+    // Loads all decks. Returns a sample deck only on first run (no save file yet),
+    // so a user who deletes every deck doesn't get the sample back.
     public static ArrayList<Deck> loadDecks() {
         ArrayList<Deck> decks = new ArrayList<>();
         if (!Files.exists(DECKS_FILE)) {
@@ -53,10 +54,9 @@ public class DataManager {
             }
         } catch (IOException | NumberFormatException e) {
             System.out.println("Could not read decks: " + e.getMessage());
-        }
-
-        if (decks.isEmpty()) {
-            decks.add(createSampleDeck());
+            if (decks.isEmpty()) {
+                decks.add(createSampleDeck());
+            }
         }
         return decks;
     }
@@ -128,17 +128,19 @@ public class DataManager {
 
     // A starter deck so the app has something to show on first run.
     public static Deck createSampleDeck() {
-        Deck deck = new Deck("Java Basics (sample)");
-        deck.addCard(new Flashcard("Which keyword creates a new object?", "new",
-                new ArrayList<>(Arrays.asList("new", "make", "create", "build")), 0));
-        deck.addCard(new Flashcard("Which method returns how many items an ArrayList has?", "size()",
-                new ArrayList<>(Arrays.asList("length", "count()", "size()", "length()")), 2));
-        deck.addCard(new Flashcard("What does a constructor's return type have to be?", "It has none",
-                new ArrayList<>(Arrays.asList("void", "It has none", "int", "The class name")), 1));
-        deck.addCard(new Flashcard("Which access modifier hides a field from other classes?", "private",
-                new ArrayList<>(Arrays.asList("public", "static", "final", "private")), 3));
+        Deck deck = new Deck("Presentation");
+        deck.addCard(new Flashcard("What does CPU stand for?", "Central Processing Unit",
+                new ArrayList<>(Arrays.asList("Central Processing Unit", "Computer Power Unit",
+                        "Core Program Utility", "Central Program Upload")), 0));
+        deck.addCard(new Flashcard("Which keyword creates a new object in Java?", "new",
+                new ArrayList<>(Arrays.asList("make", "create", "new", "build")), 2));
         deck.addCard(new Flashcard("What is the index of the first item in an ArrayList?", "0",
-                new ArrayList<>(Arrays.asList("0", "1", "-1", "It depends")), 0));
+                new ArrayList<>(Arrays.asList("1", "0", "-1", "It depends")), 1));
+        deck.addCard(new Flashcard("Which data type stores true or false?", "boolean",
+                new ArrayList<>(Arrays.asList("int", "String", "char", "boolean")), 3));
+        deck.addCard(new Flashcard("What does GUI stand for?", "Graphical User Interface",
+                new ArrayList<>(Arrays.asList("Graphical User Interface", "General Utility Index",
+                        "Graphics Upload Interface", "Global User Input")), 0));
         return deck;
     }
 

@@ -22,7 +22,8 @@ public MainMenuView(Runnable onDecks, Runnable onStudy, Runnable onQuiz, Runnabl
 }
 
 public Parent getView(){
-    Label title = new Label("Flashforge");
+    Label title = new Label("FlashForge");
+    title.setStyle("-fx-font-size: 26px; -fx-font-weight: bold;");
 
     Button decksButton = new Button("Decks");
     decksButton.setOnAction(e -> onDecks.run());
@@ -35,6 +36,10 @@ public Parent getView(){
 
     Button historyButton = new Button("History");
     historyButton.setOnAction(e -> onHistory.run());
+
+    for (Button b : new Button[]{decksButton, studyButton, quizButton, historyButton}) {
+        b.setPrefWidth(160);
+    }
 
     VBox layout = new VBox(15, title, decksButton, studyButton, quizButton, historyButton);
     layout.setAlignment(Pos.CENTER);

@@ -24,6 +24,7 @@ public HistoryView(Runnable onBack){
 
 public Parent getView(){
     Label title = new Label("Quiz History");
+    title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
     ListView<QuizResult> historyList = new ListView<>();
     ArrayList<QuizResult> results = DataManager.getHistory();
     Collections.reverse(results);
@@ -40,6 +41,7 @@ public Parent getView(){
     layout.setBottom(backButton);
 
     layout.setPadding(new Insets(15));
+    BorderPane.setMargin(historyList, new Insets(10, 0, 10, 0));
 
 
 
